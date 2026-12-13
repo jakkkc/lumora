@@ -1,6 +1,6 @@
 /* Lumora service worker: offline pages, faster repeat visits and phone notifications.
    Never stores the admin area or anything private. */
-const VERSION = "lumora-v2";
+const VERSION = "lumora-v3";
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const IMAGES = `${VERSION}-images`;
