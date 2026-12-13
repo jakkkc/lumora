@@ -30,14 +30,14 @@ export default function ListingCard({ href, title, meta, price, unit, image }: P
           </div>
         )}
       </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-4">
+      <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-line pb-5">
         <div>
           <h3 className="text-lg tracking-wider">{title}</h3>
-          <p className="text-sm text-muted">{meta}</p>
+          <p className="mt-1.5 text-xs tracking-[0.1em] text-muted">{meta}</p>
         </div>
         <p className="whitespace-nowrap text-right">
-          <span className="text-base">{price}</span>
-          <span className="block text-xs text-muted">{unit}</span>
+          <span className="text-lg tracking-wide">{price}</span>
+          <span className="block text-[0.7rem] tracking-[0.14em] text-muted">{unit}</span>
         </p>
       </div>
     </Link>

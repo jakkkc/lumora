@@ -128,7 +128,7 @@ export default async function ResultsPage({
           ) : (
             <div className="space-y-10 sm:space-y-12">
               {sections.map((g) => (
-                <section key={g.name || "all"} aria-label={g.name || undefined} className="space-y-6">
+                <section key={g.name || "all"} aria-label={g.name || undefined} className="space-y-6 sm:space-y-8">
                   {!q.location && <h2 className="text-2xl">{g.name.toLowerCase()}</h2>}
                   {g.items.map(row)}
                 </section>

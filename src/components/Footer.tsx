@@ -7,7 +7,7 @@ import { CREDIT_NAME, CREDIT_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from 
 export default function Footer() {
   return (
     <footer className="bg-navy text-cream">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
           <AnimatedWordmark className="h-6 w-auto text-gold" />
           <p className="max-w-xs text-sm text-cream/70">

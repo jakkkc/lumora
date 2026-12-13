@@ -35,7 +35,7 @@ export default async function Home() {
         style={{ "--ring-left": RING_LEFT } as CSSProperties}
       >
         <AnimatedMark
-          className="pointer-events-none absolute top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 text-accent [--mk-sw:34] sm:h-[44rem] sm:w-[44rem] sm:[--mk-sw:74]"
+          className="pointer-events-none absolute top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 mk-fine [--mk-sw:1.4] sm:h-[44rem] sm:w-[44rem] sm:[--mk-sw:1.1]"
           style={{ left: "var(--ring-left)" }}
         />
 
@@ -58,12 +58,12 @@ export default async function Home() {
       </section>
 
       {featuredStays.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-24" aria-labelledby="home-stays">
-          <div className="mb-5 flex items-end justify-between gap-6 sm:mb-10">
+        <section className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-32" aria-labelledby="home-stays">
+          <div className="mb-5 flex items-end justify-between gap-6 sm:mb-14">
             <h2 id="home-stays" className="text-3xl sm:text-4xl">stays</h2>
             <Link href="/stays" className="nav-link text-sm tracking-widest">See all stays</Link>
           </div>
-          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {featuredStays.map((s) => (
               <ListingCard
                 key={s.id}
@@ -80,12 +80,12 @@ export default async function Home() {
       )}
 
       {featuredRides.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24" aria-labelledby="home-rides">
-          <div className="mb-10 flex items-end justify-between gap-6">
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-32" aria-labelledby="home-rides">
+          <div className="mb-10 flex items-end justify-between gap-6 sm:mb-14">
             <h2 id="home-rides" className="text-3xl sm:text-4xl">rides</h2>
             <Link href="/rides" className="nav-link text-sm tracking-widest">See all rides</Link>
           </div>
-          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {featuredRides.map((r) => {
               const self = r.price_per_day;
               const chauffeur = r.chauffeur_price_per_day;
@@ -107,12 +107,12 @@ export default async function Home() {
       )}
 
       {featuredTours.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24" aria-labelledby="home-tours">
-          <div className="mb-10 flex items-end justify-between gap-6">
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-32" aria-labelledby="home-tours">
+          <div className="mb-10 flex items-end justify-between gap-6 sm:mb-14">
             <h2 id="home-tours" className="text-3xl sm:text-4xl">tours</h2>
             <Link href="/tours" className="nav-link text-sm tracking-widest">See all tours</Link>
           </div>
-          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {featuredTours.map((t) => (
               <ListingCard
                 key={t.id}
