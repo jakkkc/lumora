@@ -53,10 +53,10 @@ export default async function ResultsPage({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-16">
-      <h1 className="text-4xl sm:text-5xl">{WORD[type]}{locName ? ` in ${locName.toLowerCase()}` : ""}</h1>
+    <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8 sm:py-16">
+      <h1 className="text-3xl sm:text-5xl">{WORD[type]}{locName ? ` in ${locName.toLowerCase()}` : ""}</h1>
 
-      <div className="mt-8">
+      <div className="mt-4 sm:mt-8">
         <SearchBox
           compact
           mode="navigate"
@@ -66,7 +66,8 @@ export default async function ResultsPage({
         />
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[17rem_1fr]">
+      {/* Phones: the count and the Filters button share a row. Wide screens: filters are a side column. */}
+      <div className="mt-4 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-4 sm:mt-10 lg:grid-cols-[17rem_1fr] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
         <Suspense fallback={null}>
           <SearchFilters
             type={type}
@@ -77,21 +78,23 @@ export default async function ResultsPage({
           />
         </Suspense>
 
-        <div>
+        <div className="col-start-1 row-start-1 lg:col-start-2">
           <p className="text-sm text-muted" aria-live="polite">
             {count} {count === 1 ? one : many} {q.hasDates ? "available" : "found"}
             {locName ? ` in ${locName}` : ""}
             {q.hasDates ? ` from ${short(q.from)} to ${short(q.to)}` : ""}
           </p>
           {!q.hasDates && (
-            <p className="mt-3 flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
+            <p className="mt-3 hidden items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-sm sm:flex">
               <span className="h-2 w-2 shrink-0 rounded-full bg-gold" aria-hidden="true" />
               Add your dates above to see only what is free.
             </p>
           )}
+        </div>
 
+        <div className="col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2">
           {count === 0 ? (
-            <div className="soft-card mt-8 p-8 text-center">
+            <div className="soft-card p-8 text-center">
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-surface">
                 <AnimatedMark className="h-9 w-9 text-accent opacity-70" />
               </div>
@@ -123,7 +126,7 @@ export default async function ResultsPage({
               </div>
             </div>
           ) : (
-            <div className="mt-8 space-y-12">
+            <div className="space-y-10 sm:space-y-12">
               {sections.map((g) => (
                 <section key={g.name || "all"} aria-label={g.name || undefined} className="space-y-6">
                   {!q.location && <h2 className="text-2xl">{g.name.toLowerCase()}</h2>}

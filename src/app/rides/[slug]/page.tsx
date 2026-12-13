@@ -5,7 +5,9 @@ import Facts from "@/components/Facts";
 import ItemList from "@/components/ItemList";
 import PolicyList from "@/components/booking/PolicyList";
 import HowItWorks from "@/components/booking/HowItWorks";
-import StickyRequestBar from "@/components/booking/StickyRequestBar";
+import RequestSheet from "@/components/booking/RequestSheet";
+import KeyFacts from "@/components/KeyFacts";
+import RichText from "@/components/RichText";
 import RideRequestForm from "@/components/booking/RideRequestForm";
 import { getFullDays, getPolicies, getRideDetail, getTransferPoints } from "@/lib/data";
 import { money, plural, sortImages } from "@/lib/format";
@@ -67,16 +69,17 @@ export default async function RidePage({ params, searchParams }: Props) {
           </p>
         )}
         {ride.tagline && <p className="mt-4 font-serif text-xl italic text-muted">{ride.tagline}</p>}
+        <KeyFacts price={money(ride.price_per_day ?? ride.chauffeur_price_per_day ?? 0, ride.currency)} unit="per day" items={[plural(ride.seats, "seat"), ride.transmission === "automatic" ? "Automatic" : "Manual"]} />
       </header>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_24rem]">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-12">
           <Gallery images={images} title={ride.title} />
 
           {ride.description && (
             <section aria-labelledby="about">
               <h2 id="about" className="mb-4 text-xl">about this car</h2>
-              <p className="max-w-prose whitespace-pre-line font-serif text-lg leading-relaxed">{ride.description}</p>
+              <RichText text={ride.description} className="font-serif text-lg leading-relaxed" />
             </section>
           )}
 
@@ -92,25 +95,31 @@ export default async function RidePage({ params, searchParams }: Props) {
 
         <aside id="request" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
           <HowItWorks />
-          <StickyRequestBar price={money(ride.price_per_day ?? ride.chauffeur_price_per_day ?? 0, ride.currency)} unit="per day" label="Request this car" />
-          <RideRequestForm
-            listingId={ride.id}
+          <RequestSheet
             title={ride.title}
-            currency={ride.currency}
-            seats={ride.seats}
-            minDays={ride.min_days}
-            selfPrice={ride.price_per_day}
-            chauffeurPrice={ride.chauffeur_price_per_day}
-            points={points
-              .filter((x) => x.ride_fee !== null)
-              .map((x) => ({ id: x.id, name: x.name, kind: x.kind, fee: x.ride_fee as number }))}
-            deliveryEnabled={ride.delivery_enabled}
-            fullDays={fullDays}
-            initialFrom={from}
-            initialTo={to}
-            initialDrive={sp.drive ?? ""}
-            hasPolicies={policies.length > 0}
-          />
+            price={money(ride.price_per_day ?? ride.chauffeur_price_per_day ?? 0, ride.currency)}
+            unit="per day"
+            label="Request this car"
+          >
+            <RideRequestForm
+              listingId={ride.id}
+              title={ride.title}
+              currency={ride.currency}
+              seats={ride.seats}
+              minDays={ride.min_days}
+              selfPrice={ride.price_per_day}
+              chauffeurPrice={ride.chauffeur_price_per_day}
+              points={points
+                .filter((x) => x.ride_fee !== null)
+                .map((x) => ({ id: x.id, name: x.name, kind: x.kind, fee: x.ride_fee as number }))}
+              deliveryEnabled={ride.delivery_enabled}
+              fullDays={fullDays}
+              initialFrom={from}
+              initialTo={to}
+              initialDrive={sp.drive ?? ""}
+              hasPolicies={policies.length > 0}
+            />
+          </RequestSheet>
           <Facts items={facts} />
         </aside>
       </div>

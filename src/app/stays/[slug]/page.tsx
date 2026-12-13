@@ -5,7 +5,9 @@ import Facts from "@/components/Facts";
 import ItemList from "@/components/ItemList";
 import PolicyList from "@/components/booking/PolicyList";
 import HowItWorks from "@/components/booking/HowItWorks";
-import StickyRequestBar from "@/components/booking/StickyRequestBar";
+import RequestSheet from "@/components/booking/RequestSheet";
+import KeyFacts from "@/components/KeyFacts";
+import RichText from "@/components/RichText";
 import StayRequestForm from "@/components/booking/StayRequestForm";
 import { getFullDays, getPolicies, getStayDetail, getTransferPoints } from "@/lib/data";
 import { money, plural, sortImages } from "@/lib/format";
@@ -48,16 +50,17 @@ export default async function StayPage({ params, searchParams }: Props) {
         {place && <p className="text-sm tracking-widest text-muted">{place}</p>}
         <h1 className="mt-2 text-3xl sm:text-5xl">{stay.title}</h1>
         {stay.tagline && <p className="mt-4 font-serif text-xl italic text-muted">{stay.tagline}</p>}
+        <KeyFacts price={money(stay.price_per_night, stay.currency)} unit="per night" items={[plural(stay.bedrooms, "bedroom"), `sleeps ${stay.max_guests}`]} />
       </header>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_24rem]">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-12">
           <Gallery images={images} title={stay.title} />
 
           {stay.description && (
             <section aria-labelledby="about">
               <h2 id="about" className="mb-4 text-xl">about this stay</h2>
-              <p className="max-w-prose whitespace-pre-line font-serif text-lg leading-relaxed">{stay.description}</p>
+              <RichText text={stay.description} className="font-serif text-lg leading-relaxed" />
             </section>
           )}
 
@@ -71,7 +74,7 @@ export default async function StayPage({ params, searchParams }: Props) {
           {stay.house_rules && (
             <section aria-labelledby="rules">
               <h2 id="rules" className="mb-4 text-xl">house rules</h2>
-              <p className="max-w-prose whitespace-pre-line text-sm text-muted">{stay.house_rules}</p>
+              <RichText text={stay.house_rules} className="text-sm text-muted" />
             </section>
           )}
 
@@ -80,22 +83,28 @@ export default async function StayPage({ params, searchParams }: Props) {
 
         <aside id="request" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
           <HowItWorks />
-          <StickyRequestBar price={money(stay.price_per_night, stay.currency)} unit="per night" label="Request this stay" />
-          <StayRequestForm
-            listingId={stay.id}
+          <RequestSheet
             title={stay.title}
-            price={stay.price_per_night}
-            currency={stay.currency}
-            maxGuests={stay.max_guests}
-            minNights={stay.min_nights}
-            points={points
-              .filter((x) => x.stay_fee !== null)
-              .map((x) => ({ id: x.id, name: x.name, kind: x.kind, fee: x.stay_fee as number }))}
-            fullDays={fullDays}
-            initialFrom={from}
-            initialTo={to}
-            hasPolicies={policies.length > 0}
-          />
+            price={money(stay.price_per_night, stay.currency)}
+            unit="per night"
+            label="Request this stay"
+          >
+            <StayRequestForm
+              listingId={stay.id}
+              title={stay.title}
+              price={stay.price_per_night}
+              currency={stay.currency}
+              maxGuests={stay.max_guests}
+              minNights={stay.min_nights}
+              points={points
+                .filter((x) => x.stay_fee !== null)
+                .map((x) => ({ id: x.id, name: x.name, kind: x.kind, fee: x.stay_fee as number }))}
+              fullDays={fullDays}
+              initialFrom={from}
+              initialTo={to}
+              hasPolicies={policies.length > 0}
+            />
+          </RequestSheet>
           <Facts
             items={[
               ...(stay.location ? ([["Location", stay.location.name]] as [string, string][]) : []),

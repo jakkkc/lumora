@@ -6,6 +6,7 @@ import ThemedSelect from "@/components/ThemedSelect";
 import { addDays, diffDays, eachDay, niceDate, toRanges } from "@/lib/dates";
 import { money, plural } from "@/lib/format";
 import ContactFields from "./ContactFields";
+import { Step } from "./RequestSheet";
 import Extras from "./Extras";
 import StepTitle from "./StepTitle";
 import DeliveryBlock, { type DeliveryPoint, type DeliveryValue } from "./DeliveryBlock";
@@ -100,6 +101,7 @@ export default function RideRequestForm(p: Props) {
       <input type="hidden" name="listing_id" value={p.listingId} />
       <input type="hidden" name="drive_type" value={drive === "self" ? "self_drive" : "chauffeured"} />
 
+      <Step n={1} blocked={!!problem || needsPin}>
       {both ? (
         <div role="group" aria-label="Drive type" className="mt-5 inline-flex border border-line">
           <button type="button" aria-pressed={drive === "self"} onClick={() => setDrive("self")} className={seg(drive === "self")}>
@@ -114,7 +116,7 @@ export default function RideRequestForm(p: Props) {
       )}
 
       <StepTitle n={1} title="your dates" />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
         <div>
           <label htmlFor="starts_on" className={lab}>Pick-up</label>
           <input
@@ -174,17 +176,18 @@ export default function RideRequestForm(p: Props) {
         </Extras>
       )}
 
-      <StepTitle n={p.deliveryEnabled ? 3 : 2} title="a little about you" />
+      </Step>
+
       <ContactFields
+        n={p.deliveryEnabled ? 3 : 2}
         pending={pending}
         error={state.error}
         label="Request this car"
         disabled={!!problem || needsPin}
         hasPolicies={p.hasPolicies}
-      />
-
+      >
       {total !== null && base !== null && days !== null && (
-        <div className="mt-5 space-y-1 border-t border-line pt-4 text-sm">
+        <div className="mt-5 space-y-1 border-t border-line pt-4 text-sm max-lg:order-first max-lg:mb-2 max-lg:border-t-0 max-lg:pt-0">
           <p className="flex justify-between gap-4">
             <span className="text-muted">{plural(days, "day")} at {money(rate, p.currency)}</span>
             <span>{money(base, p.currency)}</span>
@@ -213,6 +216,7 @@ export default function RideRequestForm(p: Props) {
           <p className="text-xs text-muted">The final price is confirmed by our team.</p>
         </div>
       )}
+      </ContactFields>
     </form>
   );
 }

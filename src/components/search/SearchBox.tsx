@@ -49,6 +49,8 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
   const [to, setTo] = useState(initial.to);
   const [error, setError] = useState("");
   const [today, setToday] = useState("");
+  // Phones show results pages with the search folded into one line, so listings start higher.
+  const [open, setOpen] = useState(false);
 
   useEffect(() => setToday(new Date().toLocaleDateString("en-CA")), []);
 
@@ -78,6 +80,7 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
     if (from && to && (type === "stay" ? to <= from : to < from)) {
       return setError(type === "stay" ? "Check-out must be after check-in." : "The end date cannot be before the start date.");
     }
+    setOpen(false);
     router.push(hrefFor(type));
   }
 
@@ -86,11 +89,31 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
       active ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg"
     }`;
 
+  const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const place = locations.find((l) => l.slug === initial.location)?.name ?? "All locations";
+  const when = initial.from ? [initial.from, initial.to].filter(Boolean).map(day).join(" to ") : "Add dates";
+
   return (
+    <>
+    {compact && (
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="soft-card flex w-full items-center gap-3 px-4 py-3 text-left sm:hidden"
+      >
+        <Icon name={open ? "close" : "search"} size={17} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm">{place}</span>
+          <span className="block truncate text-xs text-muted">{when}</span>
+        </span>
+        <span className="text-xs tracking-widest text-muted">{open ? "Close" : "Change"}</span>
+      </button>
+    )}
     <form
       onSubmit={submit}
       aria-label="Search"
-      className={compact ? "soft-card p-4 sm:p-5" : "soft-card bg-bg p-4 sm:p-5"}
+      className={compact ? `soft-card p-4 sm:mt-0 sm:block sm:p-5 ${open ? "mt-3" : "hidden"}` : "soft-card bg-bg p-4 sm:p-5"}
     >
       {mode === "navigate" ? (
         <nav aria-label="What are you looking for" className="mb-5 flex flex-wrap gap-x-7 gap-y-2 border-b border-line">
@@ -124,8 +147,8 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:items-end">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:items-end">
+        <div className="col-span-2 lg:col-span-1">
           <label htmlFor={`${uid}-loc`} className={lab}>Location</label>
           <ThemedSelect
             id={`${uid}-loc`}
@@ -136,7 +159,7 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
             options={[["", "All locations"], ...locations.map((l): [string, string] => [l.slug, l.name])]}
           />
         </div>
-        <div>
+        <div className="col-span-2 min-[360px]:col-span-1">
           <label htmlFor={`${uid}-from`} className={lab}>{startLabel}</label>
           <input
             id={`${uid}-from`} type="date" className={box} min={today || undefined} value={from}
@@ -146,13 +169,13 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
             }}
           />
         </div>
-        <div>
+        <div className="col-span-2 min-[360px]:col-span-1">
           <label htmlFor={`${uid}-to`} className={lab}>{endLabel}</label>
           <input id={`${uid}-to`} type="date" className={box} min={toMin || undefined} value={to} onChange={(e) => setTo(e.target.value)} />
         </div>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3 text-sm tracking-widest text-on-accent transition-opacity hover:opacity-90 sm:col-span-2 lg:col-span-1"
+          className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3 text-sm tracking-widest text-on-accent transition-opacity hover:opacity-90 col-span-2 lg:col-span-1"
         >
           <Icon name="search" size={16} />
           Search
@@ -163,5 +186,6 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
         <p role="alert" className="mt-4 text-sm underline decoration-accent underline-offset-4">{error}</p>
       )}
     </form>
+    </>
   );
 }

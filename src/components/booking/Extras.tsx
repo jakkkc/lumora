@@ -26,7 +26,7 @@ export default function Extras({
       }}
     >
       <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold text-xs text-navy-deep">{n}</span>
+        <span className="step-no grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold text-xs text-navy-deep">{n}</span>
         <span className="text-sm tracking-wide">{title}</span>
         <Icon name="chevron" size={16} className="ml-auto text-muted transition-transform duration-200 group-open:rotate-180" />
       </summary>

@@ -44,15 +44,15 @@ export default async function Home() {
           style={{ left: "var(--ring-left)" }}
         />
 
-        <div className="relative mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-36">
+        <div className="relative mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-36">
           <h1 className="max-w-xl text-4xl sm:text-6xl">
             stays and rides on the kenyan coast
           </h1>
-          <p className="mt-6 max-w-md font-serif text-xl italic text-muted">
+          <p className="mt-3 max-w-md font-serif text-lg italic text-muted sm:mt-6 sm:text-xl">
             Beautiful apartments and well-kept cars, arranged by one team that
             answers you personally.
           </p>
-          <div className="mt-10 max-w-3xl">
+          <div className="mt-5 max-w-3xl sm:mt-10">
             <SearchBox
               locations={locations}
               toursReady={TOURS_READY}
@@ -63,8 +63,8 @@ export default async function Home() {
       </section>
 
       {featuredStays.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="home-stays">
-          <div className="mb-10 flex items-end justify-between gap-6">
+        <section className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-24" aria-labelledby="home-stays">
+          <div className="mb-5 flex items-end justify-between gap-6 sm:mb-10">
             <h2 id="home-stays" className="text-3xl sm:text-4xl">stays</h2>
             <Link href="/stays" className="nav-link text-sm tracking-widest">See all stays</Link>
           </div>

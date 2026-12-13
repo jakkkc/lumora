@@ -6,6 +6,7 @@ import ThemedSelect from "@/components/ThemedSelect";
 import { addDays, diffDays, eachDay, niceDate, toRanges } from "@/lib/dates";
 import { money, plural } from "@/lib/format";
 import ContactFields from "./ContactFields";
+import { Step } from "./RequestSheet";
 import StepTitle from "./StepTitle";
 import SuccessPanel from "./SuccessPanel";
 
@@ -95,8 +96,9 @@ export default function TourRequestForm(p: Props) {
       <input type="hidden" name="listing_id" value={p.listingId} />
       {!guide && <input type="hidden" name="ends_on" value={start} />}
 
+      <Step n={1} blocked={!!problem}>
       <StepTitle n={1} title={guide ? "your dates" : "your date"} />
-      <div className={`grid gap-3 ${guide ? "grid-cols-2" : "grid-cols-1"}`}>
+      <div className={`grid gap-3 ${guide ? "grid-cols-1 min-[360px]:grid-cols-2" : "grid-cols-1"}`}>
         <div>
           <label htmlFor="starts_on" className={lab}>{guide ? "From" : "Date"}</label>
           <input
@@ -142,17 +144,18 @@ export default function TourRequestForm(p: Props) {
         />
       </div>
 
-      <StepTitle n={2} title="a little about you" />
+      </Step>
+
       <ContactFields
+        n={2}
         pending={pending}
         error={state.error}
         label={guide ? "Request this guide" : "Request this tour"}
         disabled={!!problem}
         hasPolicies={p.hasPolicies}
-      />
-
+      >
       {total !== null && base !== null && (
-        <div className="mt-5 space-y-1 border-t border-line pt-4 text-sm">
+        <div className="mt-5 space-y-1 border-t border-line pt-4 text-sm max-lg:order-first max-lg:mb-2 max-lg:border-t-0 max-lg:pt-0">
           <p className="flex justify-between gap-4">
             <span className="text-muted">{line}</span>
             <span>{money(base, p.currency)}</span>
@@ -164,6 +167,7 @@ export default function TourRequestForm(p: Props) {
           <p className="text-xs text-muted">The final price is confirmed by our team.</p>
         </div>
       )}
+      </ContactFields>
     </form>
   );
 }

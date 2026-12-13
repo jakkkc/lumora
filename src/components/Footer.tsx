@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AnimatedWordmark } from "./Logo";
 import InstallApp from "./InstallApp";
+import ThemeToggle from "./ThemeToggle";
 import { TOURS_READY } from "@/lib/config";
 import { CREDIT_NAME, CREDIT_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact";
 
@@ -14,6 +15,10 @@ export default function Footer() {
             Apartments and cars on the Kenyan coast, looked after by one team.
           </p>
           <InstallApp />
+          <div className="flex items-center gap-3 text-sm text-cream/70">
+            <ThemeToggle />
+            Light or dark
+          </div>
         </div>
 
         <nav aria-label="Footer" className="space-y-3 text-sm tracking-widest text-cream/80">

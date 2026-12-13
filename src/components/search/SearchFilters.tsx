@@ -64,18 +64,18 @@ export default function SearchFilters({ type, categories, priceMin, priceMax, cu
   };
 
   return (
-    <aside aria-label="Filters" className="lg:sticky lg:top-24 lg:self-start">
+    <aside aria-label="Filters" className="contents lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block lg:self-start">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm tracking-widest lg:hidden"
+        className="col-start-2 row-start-1 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm lg:hidden"
       >
         <Icon name={open ? "close" : "filter"} size={16} />
-        {open ? "Hide filters" : active > 0 ? "Filters (" + active + ")" : "Filters"}
+        {open ? "Close" : active > 0 ? "Filters (" + active + ")" : "Filters"}
       </button>
 
-      <div className={`${open ? "mt-4 block" : "hidden"} soft-card space-y-8 p-5 lg:mt-0 lg:block`}>
+      <div className={`${open ? "block" : "hidden"} soft-card col-span-2 space-y-8 p-5 lg:block`}>
         <div className="flex items-center justify-between">
           <h2 className="text-lg">filters</h2>
           <button

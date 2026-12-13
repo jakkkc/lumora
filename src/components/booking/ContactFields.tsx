@@ -1,5 +1,8 @@
 "use client";
 
+import { Step } from "./RequestSheet";
+import StepTitle from "./StepTitle";
+
 const box =
   "w-full border border-line bg-transparent px-3 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none";
 const lab = "mb-1.5 block text-xs tracking-widest text-muted";
@@ -10,12 +13,18 @@ export default function ContactFields({
   label,
   disabled,
   hasPolicies,
+  n,
+  children,
 }: {
   pending: boolean;
   error?: string;
   label: string;
   disabled?: boolean;
   hasPolicies: boolean;
+  /** Number shown beside "a little about you". */
+  n: number;
+  /** The price estimate. */
+  children?: React.ReactNode;
 }) {
   return (
     <>
@@ -27,7 +36,9 @@ export default function ContactFields({
         </label>
       </div>
 
-      <div className="mt-4 space-y-4">
+      <Step n={2}>
+      <StepTitle n={n} title="a little about you" />
+      <div className="space-y-4">
         <div>
           <label htmlFor="full_name" className={lab}>Full name</label>
           <input id="full_name" name="full_name" type="text" required minLength={2} maxLength={100} autoComplete="name" className={box} />
@@ -45,7 +56,9 @@ export default function ContactFields({
           <textarea id="message" name="message" rows={3} maxLength={2000} className={box} placeholder="Special requests or questions" />
         </div>
       </div>
+      </Step>
 
+      <Step n={3}>
       <label className="mt-5 flex items-start gap-3 text-sm">
         <input type="checkbox" name="accepted" required className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]" />
         <span>
@@ -73,6 +86,8 @@ export default function ContactFields({
       <p className="mt-3 text-xs text-muted">
         This is a request, not a booking. Nothing is charged until our team confirms it with you.
       </p>
+      {children}
+      </Step>
     </>
   );
 }

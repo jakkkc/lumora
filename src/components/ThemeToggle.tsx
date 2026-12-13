@@ -17,7 +17,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Switch between light and dark theme"
-      className="grid h-9 w-9 place-items-center rounded-full border border-line text-fg transition-colors hover:border-accent hover:text-accent-strong"
+      className="grid h-9 w-9 place-items-center rounded-full border border-cream/30 text-cream transition-colors hover:border-gold hover:text-gold"
     >
       <svg className="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />

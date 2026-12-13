@@ -4,18 +4,30 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 /**
- * A slim bar at the bottom of the phone screen with the price and a button that glides to the request form.
- * It slides away while the form or the footer is on screen.
+ * A slim bar at the bottom of the phone screen with the price, WhatsApp and a button that opens the request sheet.
+ * It slides away while the same buttons, or the footer, are on screen.
  */
-export default function StickyRequestBar({ price, unit, label }: { price: string; unit: string; label: string }) {
+export default function StickyRequestBar({
+  price,
+  unit,
+  label,
+  chat,
+  onRequest,
+}: {
+  price: string;
+  unit: string;
+  label: string;
+  chat: string;
+  onRequest: () => void;
+}) {
   const [ready, setReady] = useState(false);
   const [show, setShow] = useState(false);
 
   useEffect(() => setReady(true), []);
 
   useEffect(() => {
-    const form = document.getElementById("request");
-    if (!form) return;
+    const buttons = document.getElementById("request-cta");
+    if (!buttons) return;
     const footer = document.querySelector("footer");
     const inView = new Set<Element>();
     const io = new IntersectionObserver(
@@ -28,7 +40,7 @@ export default function StickyRequestBar({ price, unit, label }: { price: string
       },
       { threshold: 0.05 }
     );
-    io.observe(form);
+    io.observe(buttons);
     if (footer) io.observe(footer);
     return () => io.disconnect();
   }, [ready]);
@@ -43,18 +55,31 @@ export default function StickyRequestBar({ price, unit, label }: { price: string
       }`}
       style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))" }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-        <p>
-          <span className="text-lg">{price}</span> <span className="text-xs text-muted">{unit}</span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+        <p className="min-w-0 leading-tight">
+          <span className="block text-base">{price}</span>
+          <span className="block text-xs text-muted">{unit}</span>
         </p>
+        <div className="flex gap-2">
+          <a
+            href={chat}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={show ? 0 : -1}
+            className="grid place-items-center rounded-full border border-accent px-3 text-sm"
+          >
+            WhatsApp
+          </a>
         <button
           type="button"
           tabIndex={show ? 0 : -1}
-          onClick={() => document.getElementById("request")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          className="rounded-full bg-accent px-6 py-3 text-sm tracking-widest text-on-accent transition-opacity hover:opacity-90"
+          onClick={onRequest}
+          aria-label={label}
+          className="rounded-full bg-accent px-5 py-3 text-sm tracking-widest text-on-accent transition-opacity hover:opacity-90"
         >
-          {label}
+          Request
         </button>
+        </div>
       </div>
     </div>,
     document.body

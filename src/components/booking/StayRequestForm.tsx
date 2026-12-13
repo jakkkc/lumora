@@ -6,6 +6,7 @@ import ThemedSelect from "@/components/ThemedSelect";
 import { diffDays, eachDay, niceDate, toRanges } from "@/lib/dates";
 import { money, plural } from "@/lib/format";
 import ContactFields from "./ContactFields";
+import { Step } from "./RequestSheet";
 import Extras from "./Extras";
 import StepTitle from "./StepTitle";
 import SuccessPanel from "./SuccessPanel";
@@ -79,8 +80,9 @@ export default function StayRequestForm(p: Props) {
       <input type="hidden" name="kind" value="stay" />
       <input type="hidden" name="listing_id" value={p.listingId} />
 
+      <Step n={1} blocked={!!problem}>
       <StepTitle n={1} title="your dates" />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
         <div>
           <label htmlFor="starts_on" className={lab}>Check-in</label>
           <input
@@ -134,17 +136,18 @@ export default function StayRequestForm(p: Props) {
         </Extras>
       )}
 
-      <StepTitle n={p.points.length > 0 ? 3 : 2} title="a little about you" />
+      </Step>
+
       <ContactFields
+        n={p.points.length > 0 ? 3 : 2}
         pending={pending}
         error={state.error}
         label="Request this stay"
         disabled={!!problem}
         hasPolicies={p.hasPolicies}
-      />
-
+      >
       {total !== null && stayTotal !== null && nights !== null && (
-        <div className="mt-5 space-y-1 border-t border-line pt-4 text-sm">
+        <div className="mt-5 space-y-1 border-t border-line pt-4 text-sm max-lg:order-first max-lg:mb-2 max-lg:border-t-0 max-lg:pt-0">
           <p className="flex justify-between gap-4">
             <span className="text-muted">{plural(nights, "night")} at {money(p.price, p.currency)}</span>
             <span>{money(stayTotal, p.currency)}</span>
@@ -168,6 +171,7 @@ export default function StayRequestForm(p: Props) {
           <p className="text-xs text-muted">The final price is confirmed by our team.</p>
         </div>
       )}
+      </ContactFields>
     </form>
   );
 }
