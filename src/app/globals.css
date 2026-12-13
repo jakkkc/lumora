@@ -105,24 +105,29 @@ h1, h2, h3 {
 .nav-link:hover::after,
 .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 
-/* wordmark: traces on once, then stays */
+/* animated wordmark: trace on, hold, trace off, repeat */
 .lw-s {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: lw-trace 1.4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
-  animation-delay: calc(var(--i) * 0.12s);
+  animation: lw-trace var(--lw-cycle, 12s) cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  animation-delay: calc(var(--i) * 0.28s);
 }
 .lw-d {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: lw-dot 0.4s ease-out forwards;
-  animation-delay: calc(var(--i) * 0.12s + 0.8s);
+  animation: lw-dot var(--lw-cycle, 12s) ease-out infinite;
+  animation-delay: calc(var(--i) * 0.28s + 0.6s);
 }
-@keyframes lw-trace { to { stroke-dashoffset: 0; } }
+@keyframes lw-trace {
+  0% { stroke-dashoffset: 1; }
+  22%, 72% { stroke-dashoffset: 0; }
+  94%, 100% { stroke-dashoffset: 1; }
+}
 @keyframes lw-dot {
-  from { opacity: 0; transform: scale(0); }
-  to { opacity: 1; transform: scale(1); }
+  0% { opacity: 0; transform: scale(0); }
+  16%, 76% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0); }
 }
 
 /* animated pin mark */
