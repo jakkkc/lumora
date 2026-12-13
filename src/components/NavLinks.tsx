@@ -13,7 +13,7 @@ const links = [
 export default function NavLinks() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="flex items-center gap-6 text-sm tracking-widest sm:gap-9">
+    <nav aria-label="Main" className="flex items-center gap-4 text-sm tracking-wide sm:gap-9 sm:tracking-widest">
       {links.map((l) => {
         const active = pathname === l.href || pathname.startsWith(l.href + "/");
         return (
