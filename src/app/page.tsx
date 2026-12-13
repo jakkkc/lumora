@@ -35,7 +35,7 @@ export default async function Home() {
         style={{ "--ring-left": RING_LEFT } as CSSProperties}
       >
         <AnimatedMark
-          className="pointer-events-none absolute top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 mk-fine [--mk-sw:1.4] sm:h-[44rem] sm:w-[44rem] sm:[--mk-sw:1.1]"
+          className="pointer-events-none absolute top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 text-accent [--mk-sw:34] sm:h-[44rem] sm:w-[44rem] sm:[--mk-sw:74]"
           style={{ left: "var(--ring-left)" }}
         />
 
