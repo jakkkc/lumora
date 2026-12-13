@@ -34,11 +34,6 @@ export default async function Home() {
         className="relative overflow-hidden bg-bg text-fg"
         style={{ "--ring-left": RING_LEFT } as CSSProperties}
       >
-        <div
-          className="glow pointer-events-none absolute top-1/2 -ml-24 h-[46rem] w-[46rem] -translate-y-1/2 rounded-full sm:-ml-[200px] sm:h-[60rem] sm:w-[60rem]"
-          style={{ left: "var(--ring-left)" }}
-          aria-hidden="true"
-        />
         <AnimatedMark
           className="pointer-events-none absolute top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 text-accent [--mk-sw:34] sm:h-[44rem] sm:w-[44rem] sm:[--mk-sw:74]"
           style={{ left: "var(--ring-left)" }}

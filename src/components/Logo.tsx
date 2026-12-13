@@ -76,7 +76,7 @@ export function AnimatedMark({ className, title = "", style }: Props & { style?:
         className="mk-ring"
         pathLength={1}
         d={MARK_PIN}
-        fill="none" stroke="currentColor" strokeWidth="74" strokeLinejoin="round"
+        fill="none" stroke="currentColor" strokeWidth="74" strokeLinejoin="round" strokeLinecap="round"
       />
       <circle className="mk-dot" cx="540" cy="510" r="58" fill="currentColor" />
     </svg>
