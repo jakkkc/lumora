@@ -85,8 +85,8 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
   }
 
   const tabClass = (active: boolean) =>
-    `-mb-px inline-flex items-center gap-2 border-b pb-3 text-sm tracking-widest transition-colors ${
-      active ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg"
+    `switch-key inline-flex items-center justify-center gap-2 px-2 py-2.5 text-sm tracking-wider ${
+      active ? "switch-on" : "text-muted hover:text-fg"
     }`;
 
   const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
@@ -116,7 +116,7 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
       className={compact ? `soft-card p-4 sm:mt-0 sm:block sm:p-5 ${open ? "mt-3" : "hidden"}` : "soft-card bg-bg p-4 sm:p-5"}
     >
       {mode === "navigate" ? (
-        <nav aria-label="What are you looking for" className="mb-5 flex flex-wrap gap-x-7 gap-y-2 border-b border-line">
+        <nav aria-label="What are you looking for" className="switch-tray mb-5 grid auto-cols-fr grid-flow-col gap-1 p-1 sm:inline-grid sm:min-w-[24rem]">
           {tabs.map((t) => (
             <Link
               key={t.key}
@@ -130,7 +130,7 @@ export default function SearchBox({ locations, toursReady, initial, compact = fa
           ))}
         </nav>
       ) : (
-        <div role="tablist" aria-label="What are you looking for" className="mb-5 flex flex-wrap gap-x-7 gap-y-2 border-b border-line">
+        <div role="tablist" aria-label="What are you looking for" className="switch-tray mb-5 grid auto-cols-fr grid-flow-col gap-1 p-1 sm:inline-grid sm:min-w-[24rem]">
           {tabs.map((t) => (
             <button
               key={t.key}
