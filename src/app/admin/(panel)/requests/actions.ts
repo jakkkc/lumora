@@ -66,6 +66,9 @@ export async function updateRequest(_prev: ActionState, fd: FormData): Promise<A
     .maybeSingle();
   if (!req) return { error: "Request not found." };
 
+  // Set when this call blocks the dates, so they can be freed again if saving fails.
+  let blocked = false;
+
   if (status === "confirmed") {
     const { data: existing } = await supabase
       .from("availability_blocks")
@@ -91,16 +94,28 @@ export async function updateRequest(_prev: ActionState, fd: FormData): Promise<A
         const full = error.code === "23P01" || error.message.includes("capacity_reached");
         return { error: full ? FULL[req.kind] ?? FULL.stay : "Could not block the dates. Please try again." };
       }
+      blocked = true;
     }
-  } else if (status !== "completed") {
-    await supabase.from("availability_blocks").delete().eq("request_id", id);
   }
 
   const { error } = await supabase.from("booking_requests").update(patch).eq("id", id);
-  if (error) return { error: "Could not save. Please try again." };
+  if (error) {
+    if (blocked) await supabase.from("availability_blocks").delete().eq("request_id", id);
+    return { error: "Could not save. Please try again." };
+  }
+
+  // Free the dates only once the new status is saved.
+  let freeFailed = false;
+  if (status !== "confirmed" && status !== "completed") {
+    const { error: freeError } = await supabase.from("availability_blocks").delete().eq("request_id", id);
+    freeFailed = !!freeError;
+  }
 
   revalidatePath("/admin");
   revalidatePath("/admin/requests");
   revalidatePath(`/admin/requests/${id}`);
+  if (freeFailed) {
+    return { error: "The status was saved, but the dates are still blocked. Press Save changes under price and notes to try again." };
+  }
   return { ok: true, message: MESSAGES[status] };
 }

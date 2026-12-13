@@ -22,7 +22,7 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   title: { default: "Lumora | Stays and rides on the Kenyan coast", template: "%s | Lumora" },
   description:
-    "Luxury apartments and cars for hire in Mombasa and along the Kenyan coast. Send a request and our team will confirm it with you.",
+    "Luxury apartments, cars for hire and tours in Mombasa and along the Kenyan coast. Send a request and our team will confirm it with you.",
   applicationName: "Lumora",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Lumora", statusBarStyle: "default" },
